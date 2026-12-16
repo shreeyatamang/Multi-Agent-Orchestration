@@ -1,4 +1,6 @@
 langgraph
 langchain-groq
-langchain-openai
+langchain-community
+ddgs
+chromadb
 python-dotenv

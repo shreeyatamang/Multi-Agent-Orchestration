@@ -1,6 +1,6 @@
-from app.agent import graph
+from app.supervisor import graph
 
-result = graph.invoke({"messages": [("user", "What time is it right now?")]})
+task = input("What should I research? ")
+result = graph.invoke({"messages": [("user", task)]}, {"recursion_limit": 12})
 
-for msg in result["messages"]:
-    print(type(msg).__name__, "->", msg.content)
+print(result["messages"][-1].content)

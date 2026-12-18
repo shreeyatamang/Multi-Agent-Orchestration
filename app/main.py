@@ -1,9 +1,15 @@
+from langgraph.types import Command
 from app.supervisor import graph
 
-thread_id = input("Task ID (reuse an old one to resume): ")
+thread_id = input("Task ID (use a NEW one for each task): ")
 task = input("What should I research? ")
+config = {"configurable": {"thread_id": thread_id}, "recursion_limit": 25}
 
-config = {"configurable": {"thread_id": thread_id}, "recursion_limit": 12}
 result = graph.invoke({"messages": [("user", task)]}, config)
 
-print(result["messages"][-1].content)
+while "__interrupt__" in result:
+    print(result["__interrupt__"][0].value["report"])
+    answer = input("\napprove / reject? ").strip().lower()
+    result = graph.invoke(Command(resume=answer), config)
+
+print("Done.")

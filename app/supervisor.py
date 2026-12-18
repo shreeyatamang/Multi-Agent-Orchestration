@@ -7,7 +7,7 @@ from app.llm import get_llm
 from app.memory import save_report, find_similar
 from app.researcher import researcher
 from app.writer import writer
-
+from app.db import get_checkpointer
 PROMPT = (
     "You are a supervisor managing a researcher and a writer.\n"
     "- If no message starts with [RESEARCHER NOTES], pick 'researcher'.\n"
@@ -70,4 +70,4 @@ builder.add_conditional_edges("supervisor", route)
 builder.add_edge("researcher", "supervisor")
 builder.add_edge("writer", "supervisor")
 
-graph = builder.compile()
+graph = builder.compile(checkpointer=get_checkpointer())

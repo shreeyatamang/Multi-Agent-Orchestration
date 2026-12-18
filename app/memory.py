@@ -1,0 +1,19 @@
+import chromadb
+
+client = chromadb.PersistentClient(path="chroma_data")
+reports = client.get_or_create_collection("reports")
+
+
+def save_report(task, report):
+    reports.add(
+        ids=[str(reports.count() + 1)],
+        documents=[report],
+        metadatas=[{"task": task}],
+    )
+
+
+def find_similar(task, n=2):
+    if reports.count() == 0:
+        return []
+    result = reports.query(query_texts=[task], n_results=n)
+    return result["documents"][0]

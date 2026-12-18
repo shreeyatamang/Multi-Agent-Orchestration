@@ -4,3 +4,5 @@ langchain-community
 ddgs
 chromadb
 python-dotenv
+langgraph-checkpoint-postgres
+psycopg[binary,pool]

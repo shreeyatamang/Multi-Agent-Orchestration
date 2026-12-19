@@ -5,9 +5,9 @@ from app.llm import get_llm
 
 PROMPT = (
     "You are a writer. Using the facts in the conversation, "
-    "write a short report with a title and 2-3 short paragraphs."
+    "write a short report with a title and 2-3 short paragraphs. "
+    "If a [HUMAN FEEDBACK] message exists, rewrite the report to follow it."
 )
-
 llm = get_llm()
 
 

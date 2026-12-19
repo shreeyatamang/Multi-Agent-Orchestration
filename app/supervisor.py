@@ -63,7 +63,8 @@ def approval(state: State):
     if answer == "approve":
         save_report(state["messages"][0].content, report)
         return {"next": "FINISH"}
-    return {"next": "writer"}
+    feedback = AIMessage(f"[HUMAN FEEDBACK]\n{answer}")
+    return {"messages": [feedback], "next": "writer"}
 
 
 def route(state: State):

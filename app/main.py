@@ -9,7 +9,7 @@ result = graph.invoke({"messages": [("user", task)]}, config)
 
 while "__interrupt__" in result:
     print(result["__interrupt__"][0].value["report"])
-    answer = input("\napprove / reject? ").strip().lower()
+    answer = input("\nType 'approve', or type feedback to rewrite: ").strip()
     result = graph.invoke(Command(resume=answer), config)
 
 print("Done.")

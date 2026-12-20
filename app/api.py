@@ -32,6 +32,8 @@ def answer_task(thread_id: str, body: Answer):
 @api.get("/jobs/{job_id}")
 def job_status(job_id: str):
     job = AsyncResult(job_id, app=celery)
-    if job.ready():
-        return job.result
-    return {"status": "running"}
+    if not job.ready():
+        return {"status": "running"}
+    if job.failed():
+        return {"status": "error", "report": f"The job failed: {job.result}"}
+    return job.result

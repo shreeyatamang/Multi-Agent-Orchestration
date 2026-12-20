@@ -39,7 +39,7 @@ def supervisor_node(state: State):
 def run_researcher(state: State):
     task = state["messages"][0].content
     past = find_similar(task)
-    print("Memory hits:", len(past))
+    
 
     messages = list(state["messages"])
     if past:

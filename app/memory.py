@@ -12,7 +12,7 @@ def save_report(task, report):
     )
 
 
-def find_similar(task, n=2, max_distance=1.0):
+def find_similar(task, n=2, max_distance=1.3):
     if reports.count() == 0:
         return []
     result = reports.query(query_texts=[task], n_results=n)

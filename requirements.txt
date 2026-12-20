@@ -12,3 +12,4 @@ celery
 redis
 streamlit
 requests
+pytest

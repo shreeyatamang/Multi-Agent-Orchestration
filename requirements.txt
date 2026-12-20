@@ -6,3 +6,8 @@ chromadb
 python-dotenv
 langgraph-checkpoint-postgres
 psycopg[binary,pool]
+
+fastapi
+uvicorn
+celery
+redis

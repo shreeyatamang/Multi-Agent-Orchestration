@@ -2,7 +2,6 @@
 
 A multi-agent system built with LangGraph. A **supervisor** delegates work to a **researcher** (web search) and a **writer**, remembers past reports, and **pauses for human approval** before anything is saved. Tasks run in the background through a queue and are controlled from a web UI.
 
- ![UI](docs/screenshot.png.png)
 
 ## Architecture
 
